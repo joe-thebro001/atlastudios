@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Studios — AI Business Builder</title>
+  <meta name="description" content="Atlas Studios turns your business idea into a complete business plan with target audience, marketing strategy, pricing, social media content, startup costs and revenue projections." />
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    /*
+      Atlas Studios — single-file prototype
+      Font note: This file references Open Sauce / FK Grotesk by family name first.
+      To use the exact font files in production, add licensed @font-face sources here or self-host them.
+    */
+    :root {
+      --bg: #ffffff;
+      --ink: #050505;
+      --forest: #0b3d2e;
+      --forest-strong: #06291f;
+      --forest-bright: #228b22;
+      --forest-soft: #edf7f1;
+      --muted: #666666;
+      --soft: #f6f6f4;
+      --soft-2: #eeeeeb;
+      --line: rgba(5,5,5,.12);
+      --line-strong: rgba(5,5,5,.22);
+      --shadow: 0 30px 80px rgba(0,0,0,.10);
+      --shadow-sm: 0 16px 50px rgba(0,0,0,.08);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-body: "Open Sauce One", "Open Sauce Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "FK Grotesk", "FK Grotesk Neue", "Open Sauce One", Inter, ui-sans-serif, system-ui, sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(11,61,46,.12), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(34,139,34,.08), transparent 30%),
+        linear-gradient(180deg, #fff, #fafaf8 45%, #fff);
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .32;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(5,5,5,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(5,5,5,.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 72%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { border: 0; cursor: pointer; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #2a2a2a;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(16px);
+      font-size: 13px;
+      letter-spacing: -.01em;
+    }
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--forest-bright);
+      box-shadow: 0 0 0 5px rgba(0,0,0,.08);
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.74);
+      border-bottom: 1px solid rgba(5,5,5,.08);
+      backdrop-filter: blur(22px);
+    }
+    .nav-inner {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 760;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--forest), var(--ink));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(11,61,46,.22);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: #454545; font-size: 14px; }
+    .nav-links a { transition: color .25s var(--ease); }
+    .nav-links a:hover { color: #000; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .language-select {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: var(--ink);
+      padding: 0 12px;
+      outline: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+    .language-select:focus { border-color: var(--forest); box-shadow: 0 0 0 4px rgba(11,61,46,.10); }
+    body[dir="rtl"] { direction: rtl; }
+    body[dir="rtl"] .hero-grid,
+    body[dir="rtl"] .section-head,
+    body[dir="rtl"] .payment-card,
+    body[dir="rtl"] .app-layout,
+    body[dir="rtl"] .generator-grid { direction: rtl; }
+    body[dir="rtl"] input,
+    body[dir="rtl"] textarea,
+    body[dir="rtl"] select { text-align: right; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 17px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 690;
+      letter-spacing: -.01em;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--forest); color: #fff; box-shadow: 0 18px 38px rgba(11,61,46,.22); }
+    .btn-primary:hover { background: var(--forest-strong); box-shadow: 0 24px 48px rgba(11,61,46,.28); }
+    .btn-secondary { background: rgba(255,255,255,.74); color: #050505; border: 1px solid var(--line); }
+    .btn-secondary:hover { background: #fff; border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+    .btn-ghost { background: transparent; color: #222; }
+    .btn-wide { width: 100%; }
+    .btn[disabled] { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .hero { padding: 86px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 48px;
+    }
+    h1, h2, h3 { margin: 0; font-family: var(--font-display); letter-spacing: -.065em; line-height: .94; }
+    h1 { font-size: clamp(58px, 8vw, 112px); max-width: 780px; }
+    .hero h1 {
+      position: relative;
+      z-index: 0;
+      isolation: isolate;
+    }
+    .hero h1::before {
+      content: "";
+      position: absolute;
+      left: -9%;
+      top: 50%;
+      width: min(760px, 108%);
+      height: 260px;
+      transform: translateY(-48%);
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 999px;
+      background:
+        radial-gradient(closest-side, rgba(34,139,34,.34), rgba(11,61,46,.16) 42%, rgba(11,61,46,.06) 68%, transparent 100%);
+      filter: blur(18px);
+      opacity: .92;
+      animation: forestPulse 5.5s var(--ease) infinite alternate;
+    }
+    @keyframes forestPulse {
+      from { opacity: .72; transform: translateY(-48%) scale(.96); }
+      to { opacity: 1; transform: translateY(-48%) scale(1.04); }
+    }
+    h2 { font-size: clamp(42px, 5vw, 76px); }
+    h3 { font-size: 28px; letter-spacing: -.045em; line-height: 1; }
+    .lead {
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      max-width: 650px;
+      margin: 26px 0 0;
+      letter-spacing: -.025em;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; max-width: 640px; }
+    .metric {
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+    .metric strong { display: block; font-size: 28px; letter-spacing: -.055em; font-family: var(--font-display); }
+    .metric span { color: #747474; font-size: 13px; }
+
+    .builder-card {
+      border: 1px solid rgba(5,5,5,.13);
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.78);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+      padding: 18px;
+      position: relative;
+      isolation: isolate;
+    }
+    .builder-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      z-index: -1;
+      background: linear-gradient(135deg, rgba(0,0,0,.24), transparent 34%, rgba(0,0,0,.06));
+      opacity: .55;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .window-dots { display: flex; gap: 7px; }
+    .window-dots span { width: 10px; height: 10px; border-radius: 999px; background: #111; opacity: .18; }
+    .status-pill { font-size: 12px; color: #fff; background: var(--forest); padding: 7px 10px; border-radius: 999px; }
+    .idea-input {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      outline: none;
+      background: #fff;
+      color: #050505;
+      padding: 18px;
+      font-size: 15px;
+      transition: border .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .idea-input:focus { border-color: var(--forest); box-shadow: 0 0 0 5px rgba(11,61,46,.10); }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 13px; font-weight: 700; color: #303030; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 0 14px;
+      outline: none;
+      background: #fff;
+      color: #050505;
+      transition: border .22s var(--ease), box-shadow .22s var(--ease);
+    }
+    .field textarea { padding: 14px; min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 4px rgba(11,61,46,.10); }
+    .builder-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .microcopy { color: #777; font-size: 12px; margin: 12px 3px 0; }
+    .preview-stack { display: grid; gap: 10px; margin-top: 16px; }
+    .preview-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+    }
+    .preview-line b { font-size: 14px; }
+    .preview-line span { color: #777; font-size: 13px; }
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-size: 14px;
+    }
+
+    .section { padding: 92px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 32px; }
+    .section-head p { max-width: 560px; color: #666; margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature-card, .price-card, .panel, .result-card {
+      background: rgba(255,255,255,.76);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 42px rgba(0,0,0,.045);
+    }
+    .feature-card { padding: 26px; min-height: 230px; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); border-color: var(--line-strong); }
+    .icon-box { width: 42px; height: 42px; border-radius: 14px; background: var(--forest); color: #fff; display: grid; place-items: center; margin-bottom: 24px; }
+    .feature-card h3 { font-size: 25px; margin-bottom: 12px; }
+    .feature-card p { color: #696969; margin: 0; }
+
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      counter-reset: steps;
+    }
+    .step {
+      counter-increment: steps;
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: #050505;
+      color: #fff;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before {
+      content: "0" counter(steps);
+      font-family: var(--font-display);
+      font-size: 88px;
+      letter-spacing: -.08em;
+      opacity: .16;
+      position: absolute;
+      right: 24px;
+      top: 10px;
+    }
+    .step h3 { color: #fff; font-size: 30px; max-width: 250px; }
+    .step p { color: rgba(255,255,255,.68); margin: 42px 0 0; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .price-card {
+      padding: 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); border-color: var(--line-strong); }
+    .price-card.popular { background: linear-gradient(160deg, var(--forest), var(--forest-strong)); color: #fff; border-color: var(--forest); box-shadow: 0 28px 70px rgba(11,61,46,.28); }
+    .popular-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff;
+      color: #050505;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .plan-name { font-size: 24px; font-family: var(--font-display); font-weight: 820; letter-spacing: -.045em; }
+    .price { display: flex; align-items: baseline; gap: 6px; margin: 22px 0 4px; }
+    .price strong { font-size: 58px; font-family: var(--font-display); letter-spacing: -.08em; }
+    .price span { color: #777; }
+    .popular .price span { color: rgba(255,255,255,.62); }
+    .plan-limit { color: #676767; margin-bottom: 24px; }
+    .popular .plan-limit { color: rgba(255,255,255,.68); }
+    .plan-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 13px; }
+    .plan-list li { display: flex; align-items: start; gap: 10px; color: #4f4f4f; }
+    .popular .plan-list li { color: rgba(255,255,255,.78); }
+    .tick { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--forest); color: #fff; display: grid; place-items: center; font-size: 12px; margin-top: 1px; }
+    .popular .tick { background: #fff; color: #050505; }
+    .price-card .btn { margin-top: auto; }
+    .popular .btn-primary { background: #fff; color: #050505; box-shadow: none; }
+    .popular .btn-secondary { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.18); }
+
+    .app-shell { display: none; padding: 36px 0 90px; }
+    .app-shell.active { display: block; }
+    .app-layout { display: grid; grid-template-columns: 270px 1fr; gap: 18px; align-items: start; }
+    .sidebar {
+      position: sticky;
+      top: 98px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.82);
+      padding: 14px;
+      box-shadow: 0 10px 32px rgba(0,0,0,.05);
+    }
+    .side-user { padding: 14px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+    .side-user b { display: block; letter-spacing: -.02em; }
+    .side-user span { display: block; color: #777; font-size: 13px; margin-top: 3px; word-break: break-all; }
+    .side-nav { display: grid; gap: 6px; }
+    .side-nav button {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 14px;
+      background: transparent;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      text-align: left;
+      font-weight: 720;
+    }
+    .side-nav button.active, .side-nav button:hover { background: #050505; color: #fff; }
+    .app-main { display: grid; gap: 18px; }
+    .panel { padding: 24px; }
+    .panel-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .panel-head h2 { font-size: clamp(34px, 4vw, 54px); }
+    .panel-head p { margin: 10px 0 0; color: #676767; max-width: 720px; }
+    .lock-banner, .info-banner, .danger-banner, .success-banner {
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+    }
+    .lock-banner { background: #050505; color: #fff; border-color: #050505; }
+    .lock-banner p { color: rgba(255,255,255,.7); margin: 4px 0 0; }
+    .info-banner { background: #f8f8f6; }
+    .danger-banner { background: #fff8f8; border-color: rgba(150,0,0,.18); }
+    .success-banner { background: var(--forest-soft); border-color: rgba(11,61,46,.22); }
+    .banner-icon { width: 28px; height: 28px; border-radius: 10px; background: #050505; color: #fff; display: grid; place-items: center; flex: none; }
+    .lock-banner .banner-icon { background: #fff; color: #050505; }
+    .generator-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; }
+    .quick-examples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 0 12px;
+      color: #333;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chip:hover { border-color: #050505; }
+    .usage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .usage-card { background: #fafafa; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .usage-card strong { display: block; font-family: var(--font-display); letter-spacing: -.05em; font-size: 34px; }
+    .usage-card span { color: #777; font-size: 13px; }
+
+    .results { display: none; gap: 14px; }
+    .results.active { display: grid; }
+    .result-card { padding: 22px; }
+    .result-card h3 { font-size: 26px; margin-bottom: 12px; }
+    .result-card p, .result-card li { color: #5d5d5d; }
+    .result-card ul { padding-left: 20px; margin: 10px 0 0; }
+    .result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; background: #fff; }
+    th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    th { background: #f6f6f4; color: #333; }
+    tr:last-child td { border-bottom: 0; }
+    .loading {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fafafa;
+      margin-top: 14px;
+    }
+    .loading.active { display: flex; }
+    .spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #ddd; border-top-color: #050505; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .payment-card {
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .bank-box { background: #050505; color: #fff; border-radius: var(--radius-lg); padding: 24px; }
+    .bank-box h3 { color: #fff; }
+    .bank-row { display: grid; gap: 7px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .bank-row:last-child { border-bottom: 0; }
+    .bank-row span { color: rgba(255,255,255,.58); font-size: 13px; }
+    .bank-row b { font-family: var(--font-display); font-size: 25px; letter-spacing: -.04em; word-break: break-all; }
+    .copy-btn { min-height: 36px; padding: 0 10px; border-radius: 999px; background: #fff; color: #050505; font-weight: 800; font-size: 12px; width: fit-content; }
+    .payment-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .payment-steps li { display: flex; gap: 12px; align-items: start; padding: 13px; border: 1px solid var(--line); border-radius: 16px; background: #fafafa; color: #5d5d5d; }
+    .num { width: 25px; height: 25px; border-radius: 9px; background: #050505; color: #fff; display: grid; place-items: center; flex: none; font-size: 12px; font-weight: 800; }
+    .receipt-list { display: grid; gap: 10px; margin-top: 14px; }
+    .receipt-item { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: #fafafa; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .status { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .status.pending { background: #fff6db; color: #765700; }
+    .status.approved { background: var(--forest-soft); color: var(--forest); }
+    .status.rejected { background: #ffecec; color: #9a1616; }
+
+    .admin-lock { max-width: 620px; margin: 0 auto; }
+    .admin-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .admin-table-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn { min-height: 34px; padding: 0 11px; border-radius: 999px; font-weight: 800; font-size: 12px; background: #050505; color: #fff; }
+    .mini-btn.light { background: #fff; color: #050505; border: 1px solid var(--line); }
+    .mini-btn.danger { background: #fff0f0; color: #a10b0b; }
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.32);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal {
+      width: min(470px, 100%);
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.4);
+      box-shadow: 0 40px 100px rgba(0,0,0,.28);
+      padding: 22px;
+      transform: translateY(10px) scale(.98);
+      animation: pop .35s var(--ease) forwards;
+    }
+    @keyframes pop { to { transform: translateY(0) scale(1); } }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .modal-head h3 { font-size: 34px; }
+    .x { width: 38px; height: 38px; border-radius: 50%; background: #f3f3f1; font-size: 20px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f3f3f1; padding: 5px; border-radius: 999px; margin-bottom: 16px; }
+    .tab { min-height: 40px; border-radius: 999px; background: transparent; font-weight: 800; color: #555; }
+    .tab.active { background: #050505; color: #fff; }
+    .auth-form { display: grid; gap: 12px; }
+    .auth-note { color: #777; font-size: 13px; margin: 12px 0 0; }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 140;
+      display: grid;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: #050505;
+      color: #fff;
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+      animation: slideIn .35s var(--ease) forwards;
+      max-width: 360px;
+      font-size: 14px;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer { padding: 50px 0; border-top: 1px solid var(--line); color: #6e6e6e; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .generator-grid, .payment-card, .admin-grid, .app-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .features-grid, .how, .pricing-grid { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 16px; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 26px, 1180px); }
+      .nav-inner { height: 70px; }
+      .nav-actions .btn-secondary { display: none; }
+      .hero { padding-top: 52px; }
+      h1 { font-size: 54px; }
+      .input-row, .usage-grid { grid-template-columns: 1fr; }
+      .builder-actions, .hero-actions { align-items: stretch; flex-direction: column; }
+      .btn { width: 100%; }
+      .panel { padding: 18px; }
+      .bank-row b { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Atlas Studios home" onclick="showLanding()">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8.2 17H15l-1.2-3.1H9.9L8.7 20H3.8L12 3Zm0 6.9-1.35 3.55h2.7L12 9.9Z" fill="currentColor"/></svg>
+        </span>
+        Atlas Studios
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#how" data-i18n="navHow">How it works</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      </div>
+      <select id="languageSelect" class="language-select" aria-label="Language" onchange="setLanguage(this.value)">
+        <option value="en">EN</option>
+        <option value="ar">AR</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+      </select>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-secondary" onclick="openAuth('login')">Log in</button>
+        <button class="btn btn-primary" onclick="startGetStarted()">Get started</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="landing">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">AI business operating system for first-time founders</span></div>
+          <h1 data-i18n="heroTitle">Describe your idea. Get your whole business.</h1>
+          <p class="lead" data-i18n="heroLead">Atlas Studios generates target audiences, marketing plans, pricing suggestions, launch content, startup costs and revenue projections — with clear estimates you can edit and export.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="startGetStarted()" data-i18n="startBuilding">Start building now</button>
+            <a class="btn btn-secondary" href="#pricing" data-i18n="viewPlans">View monthly plans</a>
+          </div>
+          <div class="metrics" aria-label="Atlas Studios highlights">
+            <div class="metric"><strong>8+</strong><span data-i18n="metricSections">launch sections generated</span></div>
+            <div class="metric"><strong>90s</strong><span data-i18n="metricTime">from idea to first plan</span></div>
+            <div class="metric"><strong>$9</strong><span data-i18n="metricStarter">starter subscription</span></div>
+          </div>
+        </div>
+
+        <div class="builder-card" aria-label="AI business generator preview">
+          <div class="card-top">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="status-pill" data-i18n="aiPlanBuilder">AI Plan Builder</span>
+          </div>
+          <textarea id="heroIdea" class="idea-input" data-i18n-placeholder="heroIdeaPlaceholder" placeholder="Example: A subscription box for Egyptian specialty coffee lovers with brewing guides, local roasters and creator partnerships."></textarea>
+          <div class="input-row">
+            <div class="field">
+              <label for="heroIndustry" data-i18n="industry">Industry</label>
+              <select id="heroIndustry">
+                <option>Consumer products</option>
+                <option>SaaS</option>
+                <option>Education</option>
+                <option>Food & beverage</option>
+                <option>Services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="heroBudget" data-i18n="startingBudget">Starting budget</label>
+              <select id="heroBudget">
+                <option>$500 - $2,000</option>
+                <option>$2,000 - $10,000</option>
+                <option>$10,000 - $50,000</option>
+                <option>$50,000+</option>
+              </select>
+            </div>
+          </div>
+          <div class="builder-actions">
+            <button class="btn btn-primary btn-wide" onclick="startGetStarted(true)" data-i18n="generatePlan">Generate plan</button>
+          </div>
+          <p class="microcopy" data-i18n="heroMicrocopy">Create an account and submit a bank-transfer subscription payment before full generation unlocks.</p>
+          <div class="preview-stack">
+            <div class="preview-line"><div><b>Target audience</b><br><span>Personas, pain points, market angle</span></div><span class="check">✓</span></div>
+            <div class="preview-line"><div><b>Revenue projections</b><br><span>Clear monthly estimates and assumptions</span></div><span class="check">✓</span></div>
+            <div class="preview-line"><div><b>Launch content</b><br><span>Social posts, startup copy, content pillars</span></div><span class="check">✓</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featuresTitle">One prompt becomes a launch-ready business.</h2>
+          <p data-i18n="featuresLead">Atlas Studios translates rough ideas into a practical startup package you can use to validate, market and price your product.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="icon-box">◎</div><h3 data-i18n="featureAudienceTitle">Audience intelligence</h3><p data-i18n="featureAudienceText">Define your buyer profiles, urgent problems, buying triggers, competitor gaps and positioning angles.</p></article>
+          <article class="feature-card"><div class="icon-box">✦</div><h3 data-i18n="featureMarketingTitle">Marketing plan</h3><p data-i18n="featureMarketingText">Get channels, campaigns, launch timelines, creator ideas and funnel steps made for your business model.</p></article>
+          <article class="feature-card"><div class="icon-box">$</div><h3 data-i18n="featurePricingTitle">Pricing strategy</h3><p data-i18n="featurePricingText">Compare starter, core and premium price points with value logic, margins and conversion recommendations.</p></article>
+          <article class="feature-card"><div class="icon-box">#</div><h3 data-i18n="featureSocialTitle">Social content</h3><p data-i18n="featureSocialText">Generate platform-ready post ideas, hooks, captions, content pillars and a first-week calendar.</p></article>
+          <article class="feature-card"><div class="icon-box">↗</div><h3 data-i18n="featureCostsTitle">Startup costs</h3><p data-i18n="featureCostsText">Estimate setup, tools, inventory, labor, marketing and operational costs using transparent assumptions.</p></article>
+          <article class="feature-card"><div class="icon-box">≈</div><h3 data-i18n="featureRevenueTitle">Revenue projections</h3><p data-i18n="featureRevenueText">Model conservative, expected and optimistic monthly outcomes with clear estimate ranges.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="howTitle">Simple enough for ideas. Serious enough for launches.</h2>
+          <p data-i18n="howLead">No templates to fill for hours. Atlas Studios asks for the essentials and returns a structured, editable business foundation.</p>
+        </div>
+        <div class="how">
+          <div class="step"><h3 data-i18n="stepIdeaTitle">Describe your business idea</h3><p data-i18n="stepIdeaText">Write the product, audience, location, budget or anything you already know.</p></div>
+          <div class="step"><h3 data-i18n="stepSubTitle">Choose a monthly subscription</h3><p data-i18n="stepSubText">Pay by bank transfer using the owner-provided IBAN and SWIFT details shown after signup.</p></div>
+          <div class="step"><h3 data-i18n="stepApprovalTitle">Admin approval unlocks generation</h3><p data-i18n="stepApprovalText">Once payment is approved by the admin, business-plan generation becomes available in your dashboard.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pricingTitle">Monthly subscriptions.</h2>
+          <p data-i18n="pricingLead">Start small, upgrade when you need more ideas, deeper projections and PDF export.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="plan-name">Starter</div>
+            <div class="price"><strong>$9</strong><span>/month</span></div>
+            <div class="plan-limit">3 business plans/month</div>
+            <ul class="plan-list">
+              <li><span class="tick">✓</span>3 business plans/month</li>
+              <li><span class="tick">✓</span>Target Audience analysis</li>
+              <li><span class="tick">✓</span>Marketing Plan</li>
+              <li><span class="tick">✓</span>Basic AI insights</li>
+              <li><span class="tick">✓</span>Social Media Content</li>
+              <li><span class="tick">✓</span>Startup Costs</li>
+              <li><span class="tick">✓</span>Revenue Projections</li>
+              <li><span class="tick">✓</span>Pricing Strategy</li>
+            </ul>
+            <button class="btn btn-primary" onclick="selectPlan('Starter')" data-i18n="getStarter">Get Starter</button>
+          </article>
+
+          <article class="price-card popular">
+            <div class="popular-badge" data-i18n="mostPopular">Most Popular</div>
+            <div class="plan-name">Growth</div>
+            <div class="price"><strong>$29</strong><span>/month</span></div>
+            <div class="plan-limit">10 business plans/month</div>
+            <ul class="plan-list">
+              <li><span class="tick">✓</span>10 business plans/month</li>
+              <li><span class="tick">✓</span>All sections unlocked</li>
+              <li><span class="tick">✓</span>PDF export</li>
+              <li><span class="tick">✓</span>Full financial projections</li>
+              <li><span class="tick">✓</span>Social media content</li>
+            </ul>
+            <button class="btn btn-primary" onclick="selectPlan('Growth')" data-i18n="getGrowth">Get Growth</button>
+          </article>
+
+          <article class="price-card">
+            <div class="plan-name">Scale</div>
+            <div class="price"><strong>$99</strong><span>/month</span></div>
+            <div class="plan-limit">Unlimited business plans/month</div>
+            <ul class="plan-list">
+              <li><span class="tick">✓</span>Unlimited business plans</li>
+              <li><span class="tick">✓</span>All sections unlocked</li>
+              <li><span class="tick">✓</span>PDF export</li>
+              <li><span class="tick">✓</span>Priority AI processing</li>
+              <li><span class="tick">✓</span>Full financial projections</li>
+              <li><span class="tick">✓</span>Social media content</li>
+            </ul>
+            <button class="btn btn-primary" onclick="selectPlan('Scale')" data-i18n="getScale">Get Scale</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="app" class="app-shell">
+    <div class="container app-layout">
+      <aside class="sidebar">
+        <div class="side-user">
+          <b id="sideName">Founder</b>
+          <span id="sideEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9ff9f0eaf1fbfaeddffae7fef2eff3fab1fcf0f2">[email&#160;protected]</a></span>
+          <span id="sidePlan">No active plan</span>
+        </div>
+        <div class="side-nav">
+          <button class="active" data-view="dashboard" onclick="setView('dashboard')">⌁ Dashboard</button>
+          <button data-view="generate" onclick="setView('generate')">✦ Generate plan</button>
+          <button data-view="billing" onclick="setView('billing')">$ Billing</button>
+          <button data-view="admin" onclick="setView('admin')">◎ Admin</button>
+          <button onclick="logout()">↵ Log out</button>
+        </div>
+      </aside>
+
+      <section class="app-main">
+        <div id="dashboardView" class="app-view">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Founder dashboard</h2><p>Track subscription status, monthly plan usage and your latest generated business package.</p></div>
+              <button class="btn btn-primary" onclick="setView('generate')">New business plan</button>
+            </div>
+            <div id="dashboardLock"></div>
+            <div class="usage-grid">
+              <div class="usage-card"><strong id="usageCount">0</strong><span>plans generated this month</span></div>
+              <div class="usage-card"><strong id="usageLimit">0</strong><span>monthly plan limit</span></div>
+              <div class="usage-card"><strong id="paymentState">None</strong><span>payment status</span></div>
+              <div class="usage-card"><strong id="subscriptionCountdown">—</strong><span>subscription time left</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Latest output</h2><p>Your most recent Atlas Studios result appears here.</p></div></div>
+            <div id="latestOutput" class="info-banner"><span class="banner-icon">i</span><div><b>No generated plan yet.</b><p class="auth-note">Choose a plan, submit payment details and wait for admin approval to unlock generation.</p></div></div>
+          </div>
+        </div>
+
+        <div id="generateView" class="app-view hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>AI business generator</h2><p>Describe your idea and Atlas Studios will create a structured launch package with transparent estimates.</p></div>
+              <button class="btn btn-secondary" onclick="exportPlan()">Export PDF</button>
+            </div>
+            <div id="generateLock"></div>
+            <div class="generator-grid">
+              <div>
+                <div class="field">
+                  <label for="appIdea">Business idea</label>
+                  <textarea id="appIdea" placeholder="Describe your business idea, audience, location, price range, budget or anything you know so far."></textarea>
+                </div>
+                <div class="input-row">
+                  <div class="field">
+                    <label for="appIndustry">Industry</label>
+                    <select id="appIndustry">
+                      <option>Consumer products</option>
+                      <option>SaaS</option>
+                      <option>Education</option>
+                      <option>Food & beverage</option>
+                      <option>Services</option>
+                      <option>Marketplace</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="appBudget">Starting budget</label>
+                    <select id="appBudget">
+                      <option>$500 - $2,000</option>
+                      <option>$2,000 - $10,000</option>
+                      <option>$10,000 - $50,000</option>
+                      <option>$50,000+</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="builder-actions">
+                  <button id="generateBtn" class="btn btn-primary" onclick="generateBusinessPlan()">Generate complete plan</button>
+                  <button class="btn btn-secondary" onclick="clearPlan()">Clear</button>
+                </div>
+                <div class="quick-examples">
+                  <button class="chip" onclick="useExample('A mobile car wash subscription for busy apartment residents in Cairo with monthly packages and eco-friendly waterless cleaning.')">Car wash subscription</button>
+                  <button class="chip" onclick="useExample('An AI tutor app for high-school students preparing for math exams with short lessons, quizzes and parent progress reports.')">AI tutor app</button>
+                  <button class="chip" onclick="useExample('A healthy meal prep brand for office workers with weekly menus, calorie tracking and delivery partnerships.')">Meal prep brand</button>
+                </div>
+                <div id="loading" class="loading"><span class="spinner"></span><span>Building target audience, marketing, pricing, content and projections…</span></div>
+              </div>
+              <div class="panel" style="box-shadow:none; background:#fafafa;">
+                <h3>Generated sections</h3>
+                <div class="preview-stack">
+                  <div class="preview-line"><div><b>1. Executive concept</b><br><span>Clear offer, problem and differentiation</span></div><span class="check">✓</span></div>
+                  <div class="preview-line"><div><b>2. Target audience</b><br><span>Personas and buyer triggers</span></div><span class="check">✓</span></div>
+                  <div class="preview-line"><div><b>3. Marketing plan</b><br><span>Channels, funnel and launch timeline</span></div><span class="check">✓</span></div>
+                  <div class="preview-line"><div><b>4. Financial estimates</b><br><span>Startup costs, prices and revenue scenarios</span></div><span class="check">✓</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="results" class="results"></div>
+        </div>
+
+        <div id="billingView" class="app-view hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Billing by bank transfer</h2><p>Select a monthly subscription, transfer to the Atlas Studios account, then submit payment details for admin approval.</p></div>
+            </div>
+            <div class="danger-banner"><span class="banner-icon">!</span><div><b>No card payments here.</b><p class="auth-note">This flow uses bank transfer only. Users never enter their own IBAN. You provide the Atlas Studios IBAN and SWIFT from Admin.</p></div></div>
+            <div class="payment-card">
+              <div>
+                <div class="field">
+                  <label for="billingPlan">Plan</label>
+                  <select id="billingPlan" onchange="renderBillingAmount()">
+                    <option value="Starter">Starter — $9/month</option>
+                    <option value="Growth">Growth — $29/month</option>
+                    <option value="Scale">Scale — $99/month</option>
+                  </select>
+                </div>
+                <div class="input-row">
+                  <div class="field"><label>Amount due</label><input id="billingAmount" readonly /></div>
+                  <div class="field"><label for="transferReference">Transfer reference</label><input id="transferReference" placeholder="Bank transfer reference" /></div>
+                </div>
+                <div class="field" style="margin-top:10px;"><label for="receiptNote">Receipt note / confirmation</label><textarea id="receiptNote" placeholder="Paste transaction ID, date, sender name, or any receipt details. In production, add secure receipt upload on the backend."></textarea></div>
+                <div class="builder-actions"><button class="btn btn-primary" onclick="submitPayment()">Submit payment for approval</button></div>
+              </div>
+              <div class="bank-box">
+                <h3>Transfer to Atlas Studios</h3>
+                <div class="bank-row"><span>Account holder</span><b id="billingHolder">Atlas Studios</b></div>
+                <div class="bank-row"><span>IBAN</span><b id="billingIban">XXXXXX</b><button class="copy-btn" onclick="copyBank('iban')">Copy IBAN</button></div>
+                <div class="bank-row"><span>SWIFT / BIC</span><b id="billingSwift">XXXXXX</b><button class="copy-btn" onclick="copyBank('swift')">Copy SWIFT</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>My payment submissions</h2><p>Admin must approve a payment before users can generate business plans.</p></div></div>
+            <div id="myReceipts" class="receipt-list"></div>
+          </div>
+        </div>
+
+        <div id="adminView" class="app-view hidden">
+          <div id="adminContent"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><b style="color:#050505">Atlas Studios</b><br>AI business builder with bank-transfer subscription approval.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <button class="btn btn-ghost" onclick="openAdminDirect()" style="min-height:auto;padding:0;">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 id="authTitle">Join Atlas Studios</h3><p class="auth-note" data-i18n="authNote">Log in or create an account to continue to subscription payment.</p></div>
+        <button class="x" onclick="closeAuth()" aria-label="Close">×</button>
+      </div>
+      <div class="tabs">
+        <button id="loginTab" class="tab" onclick="setAuthMode('login')" data-i18n="login">Log in</button>
+        <button id="signupTab" class="tab active" onclick="setAuthMode('signup')" data-i18n="signup">Sign up</button>
+      </div>
+      <form class="auth-form" onsubmit="handleAuth(event)">
+        <div id="nameField" class="field"><label for="authName" data-i18n="name">Name</label><input id="authName" autocomplete="name" placeholder="Your name" /></div>
+        <div class="field"><label for="authEmail" data-i18n="email">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
+        <div class="field"><label for="authPassword" data-i18n="password">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" required /></div>
+        <button class="btn btn-primary btn-wide" type="submit" id="authSubmit">Create account</button>
+        <p class="auth-note">Demo accounts are stored in this browser with localStorage. Use a backend before launch.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const PLANS = {
+      Starter: { price: 9, limit: 3, label: 'Starter' },
+      Growth: { price: 29, limit: 10, label: 'Growth' },
+      Scale: { price: 99, limit: Infinity, label: 'Scale' }
+    };
+
+    const I18N = {
+      en: {
+        navFeatures:'Features', navHow:'How it works', navPricing:'Pricing', login:'Log in', signup:'Sign up', getStarted:'Get started', dashboard:'Dashboard', logout:'Log out',
+        heroEyebrow:'AI business operating system for first-time founders', heroTitle:'Describe your idea. Get your whole business.', heroLead:'Atlas Studios generates target audiences, marketing plans, pricing suggestions, launch content, startup costs and revenue projections — with clear estimates you can edit and export.', startBuilding:'Start building now', viewPlans:'View monthly plans', metricSections:'launch sections generated', metricTime:'from idea to first plan', metricStarter:'starter subscription', aiPlanBuilder:'AI Plan Builder', heroIdeaPlaceholder:'Example: A subscription box for Egyptian specialty coffee lovers with brewing guides, local roasters and creator partnerships.', industry:'Industry', startingBudget:'Starting budget', generatePlan:'Generate plan', heroMicrocopy:'Create an account and submit a bank-transfer subscription payment before full generation unlocks.',
+        featuresTitle:'One prompt becomes a launch-ready business.', featuresLead:'Atlas Studios translates rough ideas into a practical startup package you can use to validate, market and price your product.', featureAudienceTitle:'Audience intelligence', featureAudienceText:'Define your buyer profiles, urgent problems, buying triggers, competitor gaps and positioning angles.', featureMarketingTitle:'Marketing plan', featureMarketingText:'Get channels, campaigns, launch timelines, creator ideas and funnel steps made for your business model.', featurePricingTitle:'Pricing strategy', featurePricingText:'Compare starter, core and premium price points with value logic, margins and conversion recommendations.', featureSocialTitle:'Social content', featureSocialText:'Generate platform-ready post ideas, hooks, captions, content pillars and a first-week calendar.', featureCostsTitle:'Startup costs', featureCostsText:'Estimate setup, tools, inventory, labor, marketing and operational costs using transparent assumptions.', featureRevenueTitle:'Revenue projections', featureRevenueText:'Model conservative, expected and optimistic monthly outcomes with clear estimate ranges.',
+        howTitle:'Simple enough for ideas. Serious enough for launches.', howLead:'No templates to fill for hours. Atlas Studios asks for the essentials and returns a structured, editable business foundation.', stepIdeaTitle:'Describe your business idea', stepIdeaText:'Write the product, audience, location, budget or anything you already know.', stepSubTitle:'Choose a monthly subscription', stepSubText:'Pay by bank transfer using the owner-provided IBAN and SWIFT details shown after signup.', stepApprovalTitle:'Admin approval unlocks generation', stepApprovalText:'Once payment is approved by the admin, business-plan generation becomes available in your dashboard.',
+        pricingTitle:'Monthly subscriptions.', pricingLead:'Start small, upgrade when you need more ideas, deeper projections and PDF export.', mostPopular:'Most Popular', getStarter:'Get Starter', getGrowth:'Get Growth', getScale:'Get Scale',
+        temporaryBank:'Temporary bank details', linkBankTitle:'How to link your bank account', ntfyWorking:'Working ntfy.sh owner notifications', name:'Name', email:'Email', password:'Password', authNote:'Log in or create an account to continue to subscription payment.', welcomeBack:'Welcome back', joinAtlas:'Join Atlas Studios', createAccount:'Create account', languageChanged:'Language changed.'
+      },
+      ar: {
+        navFeatures:'المميزات', navHow:'كيف يعمل', navPricing:'الأسعار', login:'تسجيل الدخول', signup:'إنشاء حساب', getStarted:'ابدأ الآن', dashboard:'لوحة التحكم', logout:'تسجيل الخروج',
+        heroEyebrow:'نظام أعمال بالذكاء الاصطناعي للمؤسسين الجدد', heroTitle:'اكتب فكرتك. واحصل على مشروعك كاملًا.', heroLead:'ينشئ Atlas Studios الجمهور المستهدف، خطط التسويق، اقتراحات التسعير، محتوى الإطلاق، تكاليف البداية وتوقعات الإيرادات — بتقديرات واضحة قابلة للتعديل والتصدير.', startBuilding:'ابدأ البناء الآن', viewPlans:'عرض الباقات الشهرية', metricSections:'أقسام إطلاق يتم إنشاؤها', metricTime:'من الفكرة إلى أول خطة', metricStarter:'اشتراك البداية', aiPlanBuilder:'منشئ خطة بالذكاء الاصطناعي', heroIdeaPlaceholder:'مثال: صندوق اشتراك لعشاق القهوة المختصة مع أدلة تحضير ومحمصات محلية وشراكات مع صناع محتوى.', industry:'المجال', startingBudget:'ميزانية البداية', generatePlan:'إنشاء الخطة', heroMicrocopy:'أنشئ حسابًا وأرسل دفعة الاشتراك بالتحويل البنكي قبل فتح الإنشاء الكامل.',
+        featuresTitle:'وصف واحد يتحول إلى مشروع جاهز للإطلاق.', featuresLead:'يحوّل Atlas Studios الأفكار الأولية إلى حزمة عملية تساعدك على اختبار المنتج وتسويقه وتسعيره.', featureAudienceTitle:'ذكاء الجمهور', featureAudienceText:'حدد شخصيات العملاء، المشاكل العاجلة، دوافع الشراء، فجوات المنافسين وزوايا التمركز.', featureMarketingTitle:'خطة تسويق', featureMarketingText:'احصل على قنوات وحملات وجدول إطلاق وأفكار صناع محتوى وخطوات قمع مناسبة لنموذجك.', featurePricingTitle:'استراتيجية التسعير', featurePricingText:'قارن بين أسعار البداية والأساسية والمميزة مع منطق القيمة والهامش والتحويل.', featureSocialTitle:'محتوى اجتماعي', featureSocialText:'أنشئ أفكار منشورات وخطافات وتعليقات ومحاور محتوى وتقويم الأسبوع الأول.', featureCostsTitle:'تكاليف البداية', featureCostsText:'قدّر تكاليف الإعداد والأدوات والمخزون والعمالة والتسويق والتشغيل بفرضيات واضحة.', featureRevenueTitle:'توقعات الإيرادات', featureRevenueText:'نمذج سيناريوهات محافظة ومتوقعة ومتفائلة بنطاقات تقديرية واضحة.',
+        howTitle:'بسيط للأفكار. جاد للإطلاق.', howLead:'لا تحتاج إلى قوالب طويلة. يطلب Atlas Studios الأساسيات ويعيد لك أساسًا تجاريًا منظمًا وقابلًا للتعديل.', stepIdeaTitle:'اكتب فكرة مشروعك', stepIdeaText:'اكتب المنتج، الجمهور، الموقع، الميزانية أو أي شيء تعرفه بالفعل.', stepSubTitle:'اختر اشتراكًا شهريًا', stepSubText:'ادفع بتحويل بنكي باستخدام IBAN و SWIFT الخاص بالمالك بعد التسجيل.', stepApprovalTitle:'موافقة المدير تفتح الإنشاء', stepApprovalText:'بعد موافقة المدير على الدفع تصبح ميزة إنشاء خطة العمل متاحة في لوحة التحكم.',
+        pricingTitle:'اشتراكات شهرية.', pricingLead:'ابدأ صغيرًا ثم قم بالترقية عندما تحتاج إلى أفكار أكثر وتوقعات أعمق وتصدير PDF.', mostPopular:'الأكثر شعبية', getStarter:'احصل على Starter', getGrowth:'احصل على Growth', getScale:'احصل على Scale',
+        temporaryBank:'بيانات البنك المؤقتة', linkBankTitle:'كيفية ربط حسابك البنكي', ntfyWorking:'إشعارات ntfy.sh تعمل للمالك', name:'الاسم', email:'البريد الإلكتروني', password:'كلمة المرور', authNote:'سجل الدخول أو أنشئ حسابًا للمتابعة إلى دفع الاشتراك.', welcomeBack:'مرحبًا بعودتك', joinAtlas:'انضم إلى Atlas Studios', createAccount:'إنشاء حساب', languageChanged:'تم تغيير اللغة.'
+      },
+      fr: {
+        navFeatures:'Fonctionnalités', navHow:'Fonctionnement', navPricing:'Tarifs', login:'Connexion', signup:'Créer un compte', getStarted:'Commencer', dashboard:'Tableau de bord', logout:'Déconnexion',
+        heroEyebrow:'Système d’exploitation business IA pour nouveaux fondateurs', heroTitle:'Décrivez votre idée. Obtenez toute votre entreprise.', heroLead:'Atlas Studios génère audiences cibles, plans marketing, suggestions de prix, contenu de lancement, coûts de démarrage et projections de revenus — avec des estimations claires.', startBuilding:'Construire maintenant', viewPlans:'Voir les forfaits mensuels', metricSections:'sections de lancement générées', metricTime:'de l’idée au premier plan', metricStarter:'abonnement starter', aiPlanBuilder:'Générateur IA de plan', heroIdeaPlaceholder:'Exemple : une box d’abonnement pour amateurs de café de spécialité avec guides, torréfacteurs locaux et créateurs.', industry:'Secteur', startingBudget:'Budget de départ', generatePlan:'Générer le plan', heroMicrocopy:'Créez un compte et soumettez un paiement par virement avant de débloquer la génération complète.',
+        featuresTitle:'Une invite devient une entreprise prête à lancer.', featuresLead:'Atlas Studios transforme vos idées en package startup pratique pour valider, commercialiser et fixer vos prix.', featureAudienceTitle:'Intelligence audience', featureAudienceText:'Définissez profils d’acheteurs, problèmes urgents, déclencheurs d’achat, écarts concurrents et positionnement.', featureMarketingTitle:'Plan marketing', featureMarketingText:'Obtenez canaux, campagnes, calendrier de lancement, idées créateurs et étapes d’entonnoir.', featurePricingTitle:'Stratégie de prix', featurePricingText:'Comparez niveaux starter, core et premium avec logique de valeur, marges et conversion.', featureSocialTitle:'Contenu social', featureSocialText:'Générez idées de posts, hooks, légendes, piliers de contenu et calendrier de première semaine.', featureCostsTitle:'Coûts de démarrage', featureCostsText:'Estimez mise en place, outils, stock, main-d’œuvre, marketing et opérations.', featureRevenueTitle:'Projections de revenus', featureRevenueText:'Modélisez des scénarios conservateur, attendu et optimiste avec estimations claires.',
+        howTitle:'Simple pour les idées. Sérieux pour les lancements.', howLead:'Pas besoin de remplir des modèles pendant des heures. Atlas Studios demande l’essentiel et livre une base structurée.', stepIdeaTitle:'Décrivez votre idée', stepIdeaText:'Écrivez le produit, l’audience, le lieu, le budget ou ce que vous savez déjà.', stepSubTitle:'Choisissez un abonnement mensuel', stepSubText:'Payez par virement bancaire avec l’IBAN et le SWIFT fournis par le propriétaire.', stepApprovalTitle:'L’approbation admin débloque la génération', stepApprovalText:'Une fois le paiement approuvé, la génération de plans devient disponible.',
+        pricingTitle:'Abonnements mensuels.', pricingLead:'Commencez petit, puis améliorez votre plan pour plus d’idées, projections et export PDF.', mostPopular:'Le plus populaire', getStarter:'Choisir Starter', getGrowth:'Choisir Growth', getScale:'Choisir Scale',
+        temporaryBank:'Coordonnées bancaires temporaires', linkBankTitle:'Comment lier votre compte bancaire', ntfyWorking:'Notifications propriétaire ntfy.sh', name:'Nom', email:'E-mail', password:'Mot de passe', authNote:'Connectez-vous ou créez un compte pour continuer vers le paiement.', welcomeBack:'Bon retour', joinAtlas:'Rejoindre Atlas Studios', createAccount:'Créer un compte', languageChanged:'Langue changée.'
+      },
+      es: {
+        navFeatures:'Funciones', navHow:'Cómo funciona', navPricing:'Precios', login:'Iniciar sesión', signup:'Registrarse', getStarted:'Empezar', dashboard:'Panel', logout:'Cerrar sesión',
+        heroEyebrow:'Sistema operativo de negocios con IA para nuevos fundadores', heroTitle:'Describe tu idea. Obtén todo tu negocio.', heroLead:'Atlas Studios genera audiencia objetivo, planes de marketing, sugerencias de precios, contenido de lanzamiento, costos iniciales y proyecciones de ingresos con estimaciones claras.', startBuilding:'Crear ahora', viewPlans:'Ver planes mensuales', metricSections:'secciones de lanzamiento generadas', metricTime:'de idea a primer plan', metricStarter:'suscripción inicial', aiPlanBuilder:'Generador IA de planes', heroIdeaPlaceholder:'Ejemplo: una caja de suscripción para amantes del café de especialidad con guías, tostadores locales y creadores.', industry:'Industria', startingBudget:'Presupuesto inicial', generatePlan:'Generar plan', heroMicrocopy:'Crea una cuenta y envía el pago por transferencia bancaria antes de desbloquear la generación completa.',
+        featuresTitle:'Un prompt se convierte en un negocio listo para lanzar.', featuresLead:'Atlas Studios convierte ideas iniciales en un paquete práctico para validar, vender y fijar precios.', featureAudienceTitle:'Inteligencia de audiencia', featureAudienceText:'Define perfiles de comprador, problemas urgentes, disparadores de compra, brechas competitivas y posicionamiento.', featureMarketingTitle:'Plan de marketing', featureMarketingText:'Obtén canales, campañas, calendario de lanzamiento, ideas con creadores y pasos del embudo.', featurePricingTitle:'Estrategia de precios', featurePricingText:'Compara precios iniciales, centrales y premium con lógica de valor, márgenes y conversión.', featureSocialTitle:'Contenido social', featureSocialText:'Genera ideas de posts, hooks, captions, pilares de contenido y calendario de la primera semana.', featureCostsTitle:'Costos iniciales', featureCostsText:'Estima configuración, herramientas, inventario, personal, marketing y operaciones.', featureRevenueTitle:'Proyecciones de ingresos', featureRevenueText:'Modela escenarios conservador, esperado y optimista con rangos claros.',
+        howTitle:'Simple para ideas. Serio para lanzamientos.', howLead:'Sin plantillas eternas. Atlas Studios pide lo esencial y devuelve una base de negocio estructurada.', stepIdeaTitle:'Describe tu idea de negocio', stepIdeaText:'Escribe el producto, audiencia, ubicación, presupuesto o lo que ya sabes.', stepSubTitle:'Elige una suscripción mensual', stepSubText:'Paga por transferencia bancaria usando el IBAN y SWIFT del propietario.', stepApprovalTitle:'La aprobación admin desbloquea la generación', stepApprovalText:'Cuando el admin aprueba el pago, la generación de planes queda disponible.',
+        pricingTitle:'Suscripciones mensuales.', pricingLead:'Empieza pequeño y mejora cuando necesites más ideas, proyecciones y exportación PDF.', mostPopular:'Más popular', getStarter:'Obtener Starter', getGrowth:'Obtener Growth', getScale:'Obtener Scale',
+        temporaryBank:'Datos bancarios temporales', linkBankTitle:'Cómo vincular tu cuenta bancaria', ntfyWorking:'Notificaciones ntfy.sh del propietario', name:'Nombre', email:'Correo', password:'Contraseña', authNote:'Inicia sesión o crea una cuenta para continuar al pago.', welcomeBack:'Bienvenido de nuevo', joinAtlas:'Únete a Atlas Studios', createAccount:'Crear cuenta', languageChanged:'Idioma cambiado.'
+      }
+    };
+    let currentLanguage = localStorage.getItem('atlas_language') || 'en';
+
+    function t(key) { return (I18N[currentLanguage] && I18N[currentLanguage][key]) || I18N.en[key] || key; }
+    function applyTranslations() {
+      document.documentElement.lang = currentLanguage;
+      document.body.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+      if ($('languageSelect')) $('languageSelect').value = currentLanguage;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      setAuthMode(authMode);
+    }
+    function setLanguage(lang) {
+      currentLanguage = I18N[lang] ? lang : 'en';
+      localStorage.setItem('atlas_language', currentLanguage);
+      updateNav();
+      applyTranslations();
+      if (getCurrentUser()) renderApp();
+      toast(t('languageChanged'));
+    }
+
+    const DEFAULT_BANK = { holder: 'Atlas Studios', iban: 'XXXXXX', swift: 'XXXXXX' };
+    const ADMIN_PASSWORD_KEY = 'atlas_admin_password';
+    const DEFAULT_ADMIN_PASSWORD = 'horizon2034';
+    const DEFAULT_NTFY = { topic: 'atlaslabsym4w01zm9p0i9aveom2xtm8hhh8wsq70', enabled: true };
+    const SUBSCRIPTION_MS = 30 * 24 * 60 * 60 * 1000;
+    let authMode = 'signup';
+    let pendingPlan = null;
+    let currentView = 'dashboard';
+
+    const $ = (id) => document.getElementById(id);
+    const store = {
+      get(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+      },
+      set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    };
+
+    function init() {
+      if (!localStorage.getItem('atlas_bank')) store.set('atlas_bank', DEFAULT_BANK);
+      const savedAdminPassword = localStorage.getItem(ADMIN_PASSWORD_KEY);
+      if (!savedAdminPassword || savedAdminPassword === 'admin123' || savedAdminPassword === 'horizon2026') localStorage.setItem(ADMIN_PASSWORD_KEY, DEFAULT_ADMIN_PASSWORD);
+      const savedNtfy = store.get('atlas_ntfy', null);
+      if (!savedNtfy || /^atlas(-)?labs/i.test(savedNtfy.topic || '')) store.set('atlas_ntfy', DEFAULT_NTFY);
+      syncBankUI();
+      syncNtfyUI();
+      updateNav();
+      applyTranslations();
+      renderBillingAmount();
+      const idea = sessionStorage.getItem('atlas_prefill_idea');
+      if (idea) $('appIdea').value = idea;
+      if (getCurrentUser()) {
+        showApp();
+        renderApp();
+      }
+    }
+
+    function getUsers() { return store.get('atlas_users', []); }
+    function setUsers(users) { store.set('atlas_users', users); }
+    function getCurrentUser() {
+      const email = localStorage.getItem('atlas_current_user');
+      return getUsers().find(u => u.email === email) || null;
+    }
+    function saveCurrentUser(updates) {
+      const user = getCurrentUser();
+      if (!user) return null;
+      return saveUserByEmail(user.email, updates);
+    }
+    function getPayments() { return store.get('atlas_payments', []); }
+    function setPayments(payments) { store.set('atlas_payments', payments); }
+    function getBank() { return store.get('atlas_bank', DEFAULT_BANK); }
+    function getNtfy() { return store.get('atlas_ntfy', DEFAULT_NTFY); }
+    function createSubscriptionDates() {
+      const now = Date.now();
+      return { subscriptionStartAt: now, subscriptionEndsAt: now + SUBSCRIPTION_MS, usage: 0 };
+    }
+    function enforceSubscriptionExpiry(user) {
+      if (!user) return null;
+      if (user.paymentStatus === 'approved' && user.subscriptionEndsAt && Date.now() >= user.subscriptionEndsAt) {
+        return saveUserByEmail(user.email, { paymentStatus: 'expired' });
+      }
+      return user;
+    }
+    function saveUserByEmail(email, updates) {
+      const users = getUsers().map(u => u.email === email ? { ...u, ...updates } : u);
+      setUsers(users);
+      return users.find(u => u.email === email) || null;
+    }
+    function formatTimeLeft(endAt) {
+      if (!endAt) return '—';
+      const ms = Math.max(0, endAt - Date.now());
+      if (ms <= 0) return 'Expired';
+      const totalSeconds = Math.floor(ms / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      if (days > 0) return `${days}d ${hours}h ${minutes}m`;
+      if (hours > 0) return `${hours}h ${minutes}m ${seconds}s`;
+      return `${minutes}m ${seconds}s`;
+    }
+
+    function toast(message) {
+      const wrap = $('toast');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      item.textContent = message;
+      wrap.appendChild(item);
+      setTimeout(() => { item.style.opacity = '0'; item.style.transform = 'translateY(8px)'; }, 2900);
+      setTimeout(() => item.remove(), 3400);
+    }
+
+    function updateNav() {
+      const user = getCurrentUser();
+      const nav = $('navActions');
+      if (user) {
+        nav.innerHTML = `<button class="btn btn-secondary" onclick="showApp()" data-i18n="dashboard">${t('dashboard')}</button><button class="btn btn-primary" onclick="logout()" data-i18n="logout">${t('logout')}</button>`;
+      } else {
+        nav.innerHTML = `<button class="btn btn-secondary" onclick="openAuth('login')" data-i18n="login">${t('login')}</button><button class="btn btn-primary" onclick="startGetStarted()" data-i18n="getStarted">${t('getStarted')}</button>`;
+      }
+    }
+
+    function showLanding() {
+      $('landing').style.display = 'block';
+      $('app').classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showApp(view = currentView) {
+      $('landing').style.display = 'none';
+      $('app').classList.add('active');
+      setView(view);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAuth(mode = 'signup') { setAuthMode(mode); $('authModal').classList.add('active'); setTimeout(() => $('authEmail').focus(), 50); }
+    function closeAuth() { $('authModal').classList.remove('active'); }
+    function setAuthMode(mode) {
+      authMode = mode;
+      $('loginTab').classList.toggle('active', mode === 'login');
+      $('signupTab').classList.toggle('active', mode === 'signup');
+      $('nameField').classList.toggle('hidden', mode === 'login');
+      $('authTitle').textContent = mode === 'login' ? t('welcomeBack') : t('joinAtlas');
+      $('authSubmit').textContent = mode === 'login' ? t('login') : t('createAccount');
+    }
+    function handleAuth(event) {
+      event.preventDefault();
+      const email = $('authEmail').value.trim().toLowerCase();
+      const password = $('authPassword').value;
+      const name = $('authName').value.trim() || email.split('@')[0];
+      if (password.length < 6) return toast('Password must be at least 6 characters.');
+      let users = getUsers();
+      if (authMode === 'signup') {
+        if (users.some(u => u.email === email)) return toast('Account already exists. Please log in.');
+        const user = { email, password, name, plan: null, paymentStatus: 'none', usage: 0, subscriptionStartAt: null, subscriptionEndsAt: null, lastPlan: null, createdAt: Date.now() };
+        users.push(user);
+        setUsers(users);
+        localStorage.setItem('atlas_current_user', email);
+        toast('Account created. Choose your subscription.');
+      } else {
+        const user = users.find(u => u.email === email && u.password === password);
+        if (!user) return toast('Invalid email or password.');
+        localStorage.setItem('atlas_current_user', email);
+        toast('Logged in successfully.');
+      }
+      closeAuth();
+      updateNav();
+      if (pendingPlan) {
+        $('billingPlan').value = pendingPlan;
+        renderBillingAmount();
+        showApp('billing');
+      } else {
+        showApp('billing');
+      }
+    }
+
+    function startGetStarted(fromHero = false) {
+      const idea = $('heroIdea')?.value?.trim();
+      if (idea) sessionStorage.setItem('atlas_prefill_idea', idea);
+      const user = getCurrentUser();
+      if (!user) return openAuth('signup');
+      showApp(user.paymentStatus === 'approved' ? 'generate' : 'billing');
+    }
+    function selectPlan(plan) {
+      pendingPlan = plan;
+      if (!getCurrentUser()) return openAuth('signup');
+      $('billingPlan').value = plan;
+      renderBillingAmount();
+      showApp('billing');
+    }
+
+    function logout() {
+      localStorage.removeItem('atlas_current_user');
+      updateNav();
+      showLanding();
+      toast('Logged out.');
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      $(`${view}View`).classList.remove('hidden');
+      document.querySelectorAll('.side-nav button[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+      renderApp();
+    }
+
+    function renderApp() {
+      let user = getCurrentUser();
+      user = enforceSubscriptionExpiry(user);
+      if (!user) return;
+      $('sideName').textContent = user.name;
+      $('sideEmail').textContent = user.email;
+      $('sidePlan').textContent = user.plan ? `${user.plan} • ${user.paymentStatus}` : 'No active plan';
+      const limit = user.plan ? PLANS[user.plan].limit : 0;
+      $('usageCount').textContent = user.usage || 0;
+      $('usageLimit').textContent = limit === Infinity ? '∞' : limit;
+      $('paymentState').textContent = user.paymentStatus || 'none';
+      updateCountdownDisplay(user);
+      renderLocks(user);
+      renderReceipts();
+      renderAdmin();
+      renderLatest(user);
+    }
+
+    function isUnlocked(user) { return user && user.plan && user.paymentStatus === 'approved' && user.subscriptionEndsAt && Date.now() < user.subscriptionEndsAt; }
+    function updateCountdownDisplay(user = getCurrentUser()) {
+      user = enforceSubscriptionExpiry(user);
+      if (!$('subscriptionCountdown')) return;
+      $('subscriptionCountdown').textContent = isUnlocked(user) ? formatTimeLeft(user.subscriptionEndsAt) : (user?.paymentStatus === 'expired' ? 'Expired' : '—');
+    }
+    function renderLocks(user) {
+      const noAccess = !isUnlocked(user);
+      const message = user.paymentStatus === 'pending'
+        ? 'Your bank-transfer payment is pending admin approval. Generation unlocks after approval.'
+        : user.paymentStatus === 'expired'
+          ? 'Your 30-day subscription has ended. Submit a new monthly bank-transfer payment to unlock generation again.'
+          : 'Choose a plan and submit your bank-transfer confirmation to unlock generation.';
+      $('dashboardLock').innerHTML = noAccess ? `<div class="lock-banner"><span class="banner-icon">⌁</span><div><b>Generation is locked</b><p>${message}</p></div></div>` : `<div class="success-banner"><span class="banner-icon">✓</span><div><b>Subscription active</b><p class="auth-note">Your ${user.plan} plan is approved. Time left: <b>${formatTimeLeft(user.subscriptionEndsAt)}</b>. Generation locks automatically when the 30 days finish.</p></div></div>`;
+      $('generateLock').innerHTML = noAccess ? `<div class="lock-banner"><span class="banner-icon">⌁</span><div><b>Payment approval required</b><p>${message}</p><div style="margin-top:12px"><button class="btn btn-secondary" onclick="setView('billing')">Go to billing</button></div></div></div>` : '';
+      $('generateBtn').disabled = noAccess;
+    }
+
+    function renderLatest(user) {
+      const latest = user.lastPlan;
+      if (!latest) return;
+      $('latestOutput').className = 'result-card';
+      $('latestOutput').innerHTML = `<h3>${escapeHTML(latest.title)}</h3><p>${escapeHTML(latest.summary)}</p><p class="auth-note">Generated ${new Date(latest.date).toLocaleString()}</p><button class="btn btn-secondary" onclick="setView('generate'); renderPlanResults(getCurrentUser().lastPlan);">Open result</button>`;
+    }
+
+    function renderBillingAmount() {
+      const plan = $('billingPlan')?.value || 'Starter';
+      if ($('billingAmount')) $('billingAmount').value = `$${PLANS[plan].price}/month`;
+    }
+    function syncBankUI() {
+      const bank = getBank();
+      ['publicHolder','billingHolder'].forEach(id => $(id) && ($(id).textContent = bank.holder || 'Atlas Studios'));
+      ['publicIban','billingIban'].forEach(id => $(id) && ($(id).textContent = bank.iban || 'XXXXXX'));
+      ['publicSwift','billingSwift'].forEach(id => $(id) && ($(id).textContent = bank.swift || 'XXXXXX'));
+    }
+    function syncNtfyUI() {
+      const ntfy = getNtfy();
+      const topic = cleanNtfyTopic(ntfy.topic || DEFAULT_NTFY.topic);
+      const url = `https://ntfy.sh/${encodeURIComponent(topic)}`;
+      ['publicNtfyTopic'].forEach(id => $(id) && ($(id).textContent = topic));
+      ['publicNtfyLink'].forEach(id => { if ($(id)) { $(id).href = url; $(id).textContent = url; } });
+    }
+    async function copyNtfyTopic() {
+      const topic = cleanNtfyTopic(getNtfy().topic || DEFAULT_NTFY.topic);
+      try { await navigator.clipboard.writeText(topic); toast('ntfy topic code copied.'); }
+      catch { toast(`ntfy topic code: ${topic}`); }
+    }
+    async function copyBank(type) {
+      const bank = getBank();
+      const value = type === 'iban' ? bank.iban : bank.swift;
+      try { await navigator.clipboard.writeText(value); toast(`${type.toUpperCase()} copied.`); }
+      catch { toast(`${type.toUpperCase()}: ${value}`); }
+    }
+
+    function submitPayment() {
+      const user = getCurrentUser();
+      if (!user) return openAuth('login');
+      const plan = $('billingPlan').value;
+      const reference = $('transferReference').value.trim();
+      const note = $('receiptNote').value.trim();
+      if (!reference || !note) return toast('Add the transfer reference and receipt note before submitting.');
+      const payment = {
+        id: 'PAY-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        email: user.email,
+        name: user.name,
+        plan,
+        amount: PLANS[plan].price,
+        reference,
+        note,
+        status: 'pending',
+        createdAt: Date.now()
+      };
+      const payments = getPayments();
+      payments.unshift(payment);
+      setPayments(payments);
+      saveCurrentUser({ plan, paymentStatus: 'pending' });
+      pendingPlan = null;
+      $('transferReference').value = '';
+      $('receiptNote').value = '';
+      toast('Payment submitted. Awaiting admin approval.');
+      sendNtfyNotification(
+        'Atlas Studios payment pending',
+        `${user.name} (${user.email}) submitted ${plan} payment for $${PLANS[plan].price}/month. Reference: ${reference}. Payment ID: ${payment.id}.`,
+        'moneybag,receipt,atlas'
+      );
+      renderApp();
+    }
+
+    function cleanNtfyTopic(topic) {
+      return String(topic || '')
+        .replace(/^https?:\/\/ntfy\.sh\//i, '')
+        .trim()
+        .replace(/[^A-Za-z0-9_-]/g, '')
+        .slice(0, 64) || DEFAULT_NTFY.topic;
+    }
+
+    function getNtfyUrl() {
+      const topic = cleanNtfyTopic(getNtfy().topic || DEFAULT_NTFY.topic);
+      return `https://ntfy.sh/${encodeURIComponent(topic)}`;
+    }
+
+    function getNtfyCurlCommand(title = 'Atlas Studios test alert', message = 'Test notification from Atlas Studios') {
+      const topic = cleanNtfyTopic(getNtfy().topic || DEFAULT_NTFY.topic);
+      return `curl -d ${JSON.stringify(message)} -H ${JSON.stringify('Title: ' + title)} -H ${JSON.stringify('Tags: atlas,white_check_mark')} https://ntfy.sh/${topic}`;
+    }
+
+    async function copyNtfyCurl() {
+      const command = getNtfyCurlCommand();
+      try { await navigator.clipboard.writeText(command); toast('ntfy curl command copied.'); }
+      catch { toast(command); }
+    }
+
+    async function sendNtfyNotification(title, message, tags = 'atlas') {
+      const ntfy = getNtfy();
+      if (!ntfy.enabled) return { ok: false, disabled: true, error: 'Notifications disabled' };
+      const topic = cleanNtfyTopic(ntfy.topic || DEFAULT_NTFY.topic);
+      const params = new URLSearchParams({ title, tags, priority: 'high' });
+      const url = `https://ntfy.sh/${encodeURIComponent(topic)}?${params.toString()}`;
+
+      // Works when the HTML is opened in a real browser or hosted online.
+      // The Arena preview iframe has no network access, so no external service can work there.
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([message], { type: 'text/plain;charset=UTF-8' });
+          const sent = navigator.sendBeacon(url, blob);
+          if (sent) return { ok: true, mode: 'sendBeacon', topic, url };
+        }
+      } catch (beaconError) {
+        console.warn('ntfy sendBeacon failed:', beaconError);
+      }
+
+      try {
+        await fetch(url, { method: 'POST', mode: 'no-cors', body: message });
+        return { ok: true, mode: 'fetch-no-cors', topic, url };
+      } catch (fetchError) {
+        console.warn('ntfy no-cors publish failed:', fetchError);
+      }
+
+      try {
+        const iframeName = 'ntfyHiddenFrame';
+        let iframe = document.querySelector(`iframe[name="${iframeName}"]`);
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.name = iframeName;
+          iframe.style.display = 'none';
+          document.body.appendChild(iframe);
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = url;
+        form.target = iframeName;
+        form.style.display = 'none';
+        form.enctype = 'text/plain';
+        const input = document.createElement('textarea');
+        input.name = 'message';
+        input.value = message;
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(() => form.remove(), 1000);
+        return { ok: true, mode: 'hidden-form', topic, url };
+      } catch (formError) {
+        console.warn('ntfy hidden form failed:', formError);
+        return { ok: false, topic, url, error: formError.message || String(formError) };
+      }
+    }
+
+    function renderReceipts() {
+      const user = getCurrentUser();
+      if (!user || !$('myReceipts')) return;
+      const payments = getPayments().filter(p => p.email === user.email);
+      if (!payments.length) {
+        $('myReceipts').innerHTML = `<div class="info-banner"><span class="banner-icon">i</span><div><b>No payment submissions yet.</b><p class="auth-note">Transfer to Atlas Studios and submit the reference above.</p></div></div>`;
+        return;
+      }
+      $('myReceipts').innerHTML = payments.map(p => `<div class="receipt-item"><div><b>${p.plan} — $${p.amount}/month</b><p class="auth-note">${p.id} • Ref: ${escapeHTML(p.reference)} • ${new Date(p.createdAt).toLocaleString()}${p.status === 'approved' && p.subscriptionEndsAt ? ' • Ends: ' + new Date(p.subscriptionEndsAt).toLocaleString() : ''}</p></div><span class="status ${p.status}">${p.status}</span></div>`).join('');
+    }
+
+    function useExample(text) { $('appIdea').value = text; }
+    function clearPlan() { $('appIdea').value = ''; $('results').classList.remove('active'); $('results').innerHTML = ''; }
+    function generateBusinessPlan() {
+      const user = getCurrentUser();
+      if (!isUnlocked(user)) return toast('Payment must be approved before generation.');
+      const limit = PLANS[user.plan].limit;
+      if (limit !== Infinity && (user.usage || 0) >= limit) return toast('Monthly plan limit reached. Upgrade your plan to continue.');
+      const idea = $('appIdea').value.trim();
+      if (idea.length < 20) return toast('Describe your idea in at least 20 characters.');
+      $('loading').classList.add('active');
+      $('results').classList.remove('active');
+      setTimeout(() => {
+        const plan = buildPlan(idea, $('appIndustry').value, $('appBudget').value, user.plan);
+        saveCurrentUser({ usage: (user.usage || 0) + 1, lastPlan: plan });
+        renderPlanResults(plan);
+        $('loading').classList.remove('active');
+        renderApp();
+        toast('Complete business plan generated.');
+      }, 900);
+    }
+
+    function buildPlan(idea, industry, budget, subscription) {
+      const cleanIdea = idea.replace(/\s+/g, ' ').trim();
+      const title = makeTitle(cleanIdea);
+      const isSaas = /app|software|saas|platform|ai|tool|dashboard/i.test(cleanIdea + ' ' + industry);
+      const isFood = /food|meal|coffee|restaurant|drink|beverage|cafe/i.test(cleanIdea + ' ' + industry);
+      const isService = /service|agency|consult|wash|clean|repair|delivery/i.test(cleanIdea + ' ' + industry);
+      const basePrice = isSaas ? 19 : isFood ? 14 : isService ? 49 : 29;
+      const startupLow = budget.includes('500') ? 850 : budget.includes('2,000') ? 3500 : budget.includes('10,000') ? 14000 : 62000;
+      const startupHigh = Math.round(startupLow * 1.85);
+      const expectedCustomers = subscription === 'Scale' ? 450 : subscription === 'Growth' ? 180 : 65;
+      const expectedRevenue = expectedCustomers * basePrice;
+      const conservative = Math.round(expectedRevenue * .48);
+      const optimistic = Math.round(expectedRevenue * 1.85);
+      const date = Date.now();
+      return {
+        date,
+        title,
+        summary: `${title} is positioned as a focused ${industry.toLowerCase()} offer built from this idea: ${cleanIdea}. The recommended launch strategy is to validate with a narrow audience, sell a simple paid pilot, then expand channels after retention and conversion are proven.`,
+        audience: [
+          `Primary users: people already searching for a faster, simpler or more trustworthy solution in ${industry.toLowerCase()}.`,
+          `Early adopters: customers with urgent pain, willingness to try new brands and a clear reason to pay this month.`,
+          `Buyer triggers: time savings, reduced risk, status, convenience, measurable outcome and founder-led trust.`
+        ],
+        marketing: [
+          `Launch with a 14-day validation sprint: landing page, waitlist, 20 customer interviews and 3 offer tests.`,
+          `Focus channels: TikTok/Reels for discovery, LinkedIn or communities for credibility, Google/search pages for intent.`,
+          `Offer: founder beta with limited spots, clear promise, simple guarantee and testimonial collection from first users.`,
+          `Weekly funnel: 5 content posts → 2 direct outreach campaigns → 1 live demo/offer → retarget warm leads.`
+        ],
+        pricing: [
+          { tier: 'Starter offer', price: `$${Math.max(7, Math.round(basePrice * .65))}`, note: 'Low-friction entry for price-sensitive customers.' },
+          { tier: 'Core offer', price: `$${basePrice}`, note: 'Recommended anchor price for first launch.' },
+          { tier: 'Premium offer', price: `$${Math.round(basePrice * 2.4)}`, note: 'Adds speed, personalization, priority or bundles.' }
+        ],
+        content: [
+          `Hook: “I tested the fastest way to solve this problem: ${shorten(cleanIdea, 72)}.”`,
+          `Educational post: 5 mistakes customers make before choosing a ${industry.toLowerCase()} solution.`,
+          `Proof post: behind-the-scenes launch update with metrics, customer quotes and founder lessons.`,
+          `Offer post: limited beta invitation with clear price, deadline and outcome.`
+        ],
+        startupCosts: [
+          { item: 'Brand, landing page and basic tools', estimate: `$${Math.round(startupLow * .18)} - $${Math.round(startupHigh * .18)}` },
+          { item: 'Product setup / inventory / development', estimate: `$${Math.round(startupLow * .42)} - $${Math.round(startupHigh * .42)}` },
+          { item: 'Launch marketing and creator tests', estimate: `$${Math.round(startupLow * .22)} - $${Math.round(startupHigh * .22)}` },
+          { item: 'Operations, legal, payment and buffer', estimate: `$${Math.round(startupLow * .18)} - $${Math.round(startupHigh * .18)}` }
+        ],
+        projections: [
+          { scenario: 'Conservative', customers: Math.round(expectedCustomers * .48), revenue: conservative, assumptions: 'Slow acquisition, early churn and limited paid marketing.' },
+          { scenario: 'Expected', customers: expectedCustomers, revenue: expectedRevenue, assumptions: 'Consistent weekly content, outreach and improving conversion.' },
+          { scenario: 'Optimistic', customers: Math.round(expectedCustomers * 1.85), revenue: optimistic, assumptions: 'Strong referrals, clear niche fit and repeat purchases.' }
+        ],
+        assumptions: [`Core average monthly price estimate: $${basePrice}.`, `Startup cost range estimate: $${startupLow} - $${startupHigh}.`, 'Revenue projections are directional estimates, not financial guarantees.', 'Validate demand with real customer interviews and pre-orders before scaling spend.']
+      };
+    }
+
+    function makeTitle(text) {
+      const words = text.split(' ').filter(Boolean).slice(0, 7).join(' ');
+      return words.charAt(0).toUpperCase() + words.slice(1).replace(/[.,;:]$/, '');
+    }
+    function shorten(text, len) { return text.length > len ? text.slice(0, len - 1) + '…' : text; }
+    function escapeHTML(str) { return String(str || '').replace(/[&<>'"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[c])); }
+
+    function renderPlanResults(plan) {
+      const html = `
+        <div class="result-card"><h3>Executive concept</h3><p>${escapeHTML(plan.summary)}</p></div>
+        <div class="result-grid">
+          <div class="result-card"><h3>Target audience</h3><ul>${plan.audience.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul></div>
+          <div class="result-card"><h3>Marketing plan</h3><ul>${plan.marketing.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul></div>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><h3>Social media content</h3><ul>${plan.content.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul></div>
+          <div class="result-card"><h3>Clear assumptions</h3><ul>${plan.assumptions.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul></div>
+        </div>
+        <div class="result-card"><h3>Pricing suggestions</h3><div class="table-wrap"><table><thead><tr><th>Tier</th><th>Suggested price</th><th>Why</th></tr></thead><tbody>${plan.pricing.map(p => `<tr><td>${escapeHTML(p.tier)}</td><td>${escapeHTML(p.price)}</td><td>${escapeHTML(p.note)}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="result-card"><h3>Startup costs</h3><div class="table-wrap"><table><thead><tr><th>Cost category</th><th>Estimate</th></tr></thead><tbody>${plan.startupCosts.map(c => `<tr><td>${escapeHTML(c.item)}</td><td>${escapeHTML(c.estimate)}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="result-card"><h3>Revenue projections</h3><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Estimated customers/month</th><th>Estimated revenue/month</th><th>Assumptions</th></tr></thead><tbody>${plan.projections.map(p => `<tr><td>${escapeHTML(p.scenario)}</td><td>${p.customers}</td><td>$${p.revenue.toLocaleString()}</td><td>${escapeHTML(p.assumptions)}</td></tr>`).join('')}</tbody></table></div></div>
+      `;
+      $('results').innerHTML = html;
+      $('results').classList.add('active');
+      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function exportPlan() {
+      const user = getCurrentUser();
+      if (!isUnlocked(user)) return toast('PDF export unlocks after payment approval.');
+      if (!user.lastPlan) return toast('Generate a plan before exporting.');
+      if (user.plan === 'Starter') return toast('PDF export is available on Growth and Scale.');
+      window.print();
+    }
+
+    function openAdminDirect() {
+      if (!getCurrentUser()) openAuth('login');
+      else showApp('admin');
+    }
+
+    function renderAdmin() {
+      if (!$('adminContent')) return;
+      const unlocked = sessionStorage.getItem('atlas_admin_unlocked') === 'true';
+      if (!unlocked) {
+        $('adminContent').innerHTML = `
+          <div class="panel admin-lock">
+            <div class="panel-head"><div><h2>Admin access</h2><p>Approve user payments and update the Atlas Studios bank details shown to customers.</p></div></div>
+            <div class="danger-banner"><span class="banner-icon">!</span><div><b>Owner-only page</b><p class="auth-note">Enter your owner password to access payment approvals and settings. Production requires server-side authentication.</p></div></div>
+            <form class="auth-form" onsubmit="adminLogin(event)">
+              <div class="field"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" placeholder="Enter admin password" required /></div>
+              <button class="btn btn-primary btn-wide" type="submit">Unlock admin</button>
+            </form>
+          </div>`;
+        return;
+      }
+      const bank = getBank();
+      const ntfy = getNtfy();
+      const ntfyTopic = cleanNtfyTopic(ntfy.topic || DEFAULT_NTFY.topic);
+      const ntfyUrl = `https://ntfy.sh/${encodeURIComponent(ntfyTopic)}`;
+      const payments = getPayments();
+      $('adminContent').innerHTML = `
+        <div class="admin-grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Bank settings</h2><p>This is your receiving bank information shown to users. They cannot edit it.</p></div></div>
+            <form class="auth-form" onsubmit="saveBankSettings(event)">
+              <div class="field"><label for="adminHolder">Account holder</label><input id="adminHolder" value="${escapeHTML(bank.holder)}" /></div>
+              <div class="field"><label for="adminIban">IBAN</label><input id="adminIban" value="${escapeHTML(bank.iban)}" placeholder="XXXXXX" /></div>
+              <div class="field"><label for="adminSwift">SWIFT / BIC</label><input id="adminSwift" value="${escapeHTML(bank.swift)}" placeholder="XXXXXX" /></div>
+              <button class="btn btn-primary btn-wide" type="submit">Save bank information</button>
+            </form>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0;">
+            <div class="info-banner" style="margin-bottom:12px;"><span class="banner-icon">↗</span><div><b>ntfy.sh join code</b><p class="auth-note">Topic code: <b>${escapeHTML(ntfyTopic)}</b><br>Join link: <a href="${ntfyUrl}" target="_blank" rel="noopener" style="text-decoration:underline;">${ntfyUrl}</a></p><div class="builder-actions"><button type="button" class="mini-btn light" onclick="copyNtfyTopic()">Copy topic code</button><button type="button" class="mini-btn light" onclick="copyNtfyCurl()">Copy curl test</button><button type="button" class="mini-btn" onclick="testNtfy()">Send test alert</button></div><p id="ntfyTestResult" class="auth-note"><b>Important:</b> ntfy alerts work in a normal browser/hosted site. The built-in preview may block external network requests.</p></div></div>
+            <form class="auth-form" onsubmit="saveNtfySettings(event)">
+              <div class="field"><label for="adminNtfyTopic">ntfy.sh topic code</label><input id="adminNtfyTopic" value="${escapeHTML(ntfyTopic)}" placeholder="atlaslabsym4w01zm9p0i9aveom2xtm8hhh8wsq70" /></div>
+              <div class="field"><label for="adminNtfyEnabled">Notifications</label><select id="adminNtfyEnabled"><option value="true" ${ntfy.enabled ? 'selected' : ''}>Enabled</option><option value="false" ${!ntfy.enabled ? 'selected' : ''}>Disabled</option></select></div>
+              <button class="btn btn-secondary btn-wide" type="submit">Save ntfy settings</button>
+            </form>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0;">
+            <form class="auth-form" onsubmit="changeAdminPassword(event)">
+              <div class="field"><label for="newAdminPassword">Change admin password</label><input id="newAdminPassword" type="password" placeholder="New password, min 6 characters" /></div>
+              <button class="btn btn-secondary btn-wide" type="submit">Update password</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Payment approvals</h2><p>Approve bank transfers only after confirming the money arrived in your bank account.</p></div><button class="btn btn-secondary" onclick="seedDemoPayment()">Add demo payment</button></div>
+            ${payments.length ? `<div class="table-wrap"><table><thead><tr><th>User</th><th>Plan</th><th>Ref</th><th>Status</th><th>Actions</th></tr></thead><tbody>${payments.map(p => `<tr><td><b>${escapeHTML(p.name)}</b><br><span style="color:#777">${escapeHTML(p.email)}</span></td><td>${p.plan}<br>$${p.amount}/month</td><td>${escapeHTML(p.reference)}<br><span style="color:#777">${new Date(p.createdAt).toLocaleString()}</span></td><td><span class="status ${p.status}">${p.status}</span></td><td><div class="admin-table-actions"><button class="mini-btn" onclick="setPaymentStatus('${p.id}','approved')">Approve</button><button class="mini-btn danger" onclick="setPaymentStatus('${p.id}','rejected')">Reject</button><button class="mini-btn light" onclick="alert('${escapeHTML(p.note).replace(/'/g, "\\'")}')">View note</button></div></td></tr>`).join('')}</tbody></table></div>` : `<div class="info-banner"><span class="banner-icon">i</span><div><b>No payment submissions yet.</b><p class="auth-note">Users appear here after submitting transfer references.</p></div></div>`}
+          </div>
+        </div>`;
+    }
+
+    function adminLogin(event) {
+      event.preventDefault();
+      const entered = $('adminPassword').value;
+      const saved = localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD;
+      if (entered !== saved) return toast('Incorrect admin password.');
+      sessionStorage.setItem('atlas_admin_unlocked', 'true');
+      toast('Admin unlocked.');
+      renderAdmin();
+    }
+    function saveBankSettings(event) {
+      event.preventDefault();
+      const bank = {
+        holder: $('adminHolder').value.trim() || 'Atlas Studios',
+        iban: $('adminIban').value.trim() || 'XXXXXX',
+        swift: $('adminSwift').value.trim() || 'XXXXXX'
+      };
+      store.set('atlas_bank', bank);
+      syncBankUI();
+      toast('Bank information updated.');
+      renderAdmin();
+    }
+    function saveNtfySettings(event) {
+      event.preventDefault();
+      const ntfy = {
+        topic: cleanNtfyTopic($('adminNtfyTopic').value),
+        enabled: $('adminNtfyEnabled').value === 'true'
+      };
+      store.set('atlas_ntfy', ntfy);
+      syncNtfyUI();
+      toast('ntfy.sh settings saved.');
+      renderAdmin();
+    }
+    async function testNtfy() {
+      const topic = cleanNtfyTopic(getNtfy().topic || DEFAULT_NTFY.topic);
+      toast('Sending ntfy.sh test alert…');
+      const result = await sendNtfyNotification('Atlas Studios test alert', `You joined the ${topic} ntfy.sh topic successfully.`, 'white_check_mark,atlas');
+      const outputs = [$('ntfyTestResult'), $('publicNtfyTestResult')].filter(Boolean);
+      if (result.ok) {
+        toast(`ntfy.sh test sent (${result.mode}).`);
+        outputs.forEach(output => output.innerHTML = `Test sent to <b>${escapeHTML(topic)}</b> using ${escapeHTML(result.mode)}. If you are testing inside the Arena preview, open/download the HTML in a normal browser because the preview blocks network requests.`);
+      } else {
+        toast('ntfy.sh test could not be confirmed.');
+        outputs.forEach(output => output.innerHTML = `Could not send from this browser: ${escapeHTML(result.error || 'network blocked')}. Try the copied curl command or open the downloaded HTML outside the preview.`);
+      }
+    }
+    function changeAdminPassword(event) {
+      event.preventDefault();
+      const pass = $('newAdminPassword').value;
+      if (pass.length < 6) return toast('Admin password must be at least 6 characters.');
+      localStorage.setItem(ADMIN_PASSWORD_KEY, pass);
+      toast('Admin password updated.');
+      $('newAdminPassword').value = '';
+    }
+    function setPaymentStatus(id, status) {
+      const subscriptionDates = status === 'approved' ? createSubscriptionDates() : {};
+      const payments = getPayments().map(p => p.id === id ? { ...p, status, ...subscriptionDates } : p);
+      setPayments(payments);
+      const payment = payments.find(p => p.id === id);
+      if (payment) {
+        const userUpdates = status === 'approved'
+          ? { plan: payment.plan, paymentStatus: status, ...subscriptionDates }
+          : { plan: payment.plan, paymentStatus: status };
+        const users = getUsers().map(u => u.email === payment.email ? { ...u, ...userUpdates } : u);
+        setUsers(users);
+        sendNtfyNotification(
+          `Atlas Studios payment ${status}`,
+          `${payment.name} (${payment.email}) was marked ${status} for ${payment.plan} — $${payment.amount}/month. Payment ID: ${payment.id}.${status === 'approved' && payment.subscriptionEndsAt ? ' Subscription ends: ' + new Date(payment.subscriptionEndsAt).toLocaleString() + '.' : ''}`,
+          status === 'approved' ? 'white_check_mark,moneybag,atlas' : 'x,receipt,atlas'
+        );
+      }
+      toast(`Payment ${status}.`);
+      renderApp();
+    }
+    function seedDemoPayment() {
+      const users = getUsers();
+      let user = getCurrentUser();
+      if (!user) {
+        user = { email: 'demo@atlasstudios.ai', password: 'demo123', name: 'Demo Founder', plan: 'Growth', paymentStatus: 'pending', usage: 0, subscriptionStartAt: null, subscriptionEndsAt: null, createdAt: Date.now() };
+        users.push(user); setUsers(users);
+      }
+      const payment = { id: 'PAY-' + Math.random().toString(36).slice(2, 8).toUpperCase(), email: user.email, name: user.name, plan: 'Growth', amount: 29, reference: 'DEMO-TRANSFER', note: 'Demo receipt note for admin approval.', status: 'pending', createdAt: Date.now() };
+      const payments = getPayments(); payments.unshift(payment); setPayments(payments);
+      toast('Demo payment added.');
+      renderApp();
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAuth(); });
+    $('authModal').addEventListener('click', (e) => { if (e.target === $('authModal')) closeAuth(); });
+    setInterval(() => {
+      const before = getCurrentUser();
+      updateCountdownDisplay(before);
+      const after = getCurrentUser();
+      if (before && after && before.paymentStatus !== after.paymentStatus) renderApp();
+    }, 1000);
+    init();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
